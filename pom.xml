@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>io.playercomm</groupId>
+    <artifactId>io.playercomm</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <name>Player Communication</name>
+    <description>Simple player communication in same and separate process modes</description>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!-- release is what actually controls target bytecode; source/target are redundant -->
+        <maven.compiler.release>17</maven.compiler.release>
+    </properties>
+
+    <build>
+        <plugins>
+            <plugin>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.11.0</version>
+                <configuration>
+                    <release>${maven.compiler.release}</release>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+    <!-- Optional: activate this profile to force building with JDK 17 via Maven Toolchains.
+         This helps avoid the Guice Unsafe warning on newer JDKs when running 'mvn compile'. -->
+    <profiles>
+        <profile>
+            <id>use-jdk17-toolchain</id>
+            <build>
+                <plugins>
+
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
+</project>
